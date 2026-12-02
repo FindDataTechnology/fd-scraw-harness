@@ -742,14 +742,15 @@ wheels = [
 
 [[package]]
 name = "fd-open-data-protocol"
-version = "0.1.0"
+version = "0.5.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
+sdist = { url = "https://files.pythonhosted.org/packages/21/bf/90f0a4f49cbd8702c7f250c23f2e876595837623e2364024b23cb12e8434/fd_open_data_protocol-0.5.6.tar.gz", hash = "sha256:a9411c144623d690dde834993ca597a148f9ae6423df50537f9a4cb72fc65cf5", size = 90326, upload-time = "2026-12-01T16:12:17.782Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/17/48/4e7dc53eeb2890792b98c06aa600c8c2804761218f6fc28f81813d70f2a6/fd_open_data_protocol-0.1.0-py3-none-any.whl", hash = "sha256:cb3f938be37313b8dfc3114d6eea7061a43b2fb9a8ccd47dcae895652dcaeb74", size = 5731, upload-time = "2026-07-28T21:46:31.41Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/54/1553ec9863f0690f101f87bf968e30cc8798fb32ca356dfbe952052b56f7/fd_open_data_protocol-0.5.6-py3-none-any.whl", hash = "sha256:fd228d748980f80d0526c0d6b2876c6f9ba6e6d4cdce6292333a100d4eae0880", size = 79282, upload-time = "2026-12-01T16:12:16.304Z" },
 ]
 
 [[package]]
