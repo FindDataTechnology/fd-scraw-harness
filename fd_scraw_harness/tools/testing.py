@@ -29,7 +29,7 @@ def register(app):
     @app.tool
     @timeout_guard("test_spider")
     async def test_spider(
-        manifest_id_or_path,
+        manifest_id_or_path: int | str,
         test_type: str = "full",
         verbose: bool = False,
     ) -> dict:
