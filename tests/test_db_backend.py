@@ -48,14 +48,3 @@ async def test_sqlite_round_trip(tmp_path):
     await asyncio.get_event_loop().run_in_executor(None, lambda: None)
     await flow()
     await db.dispose()
-
-
-@pytest.mark.asyncio
-async def test_server_registers_twelve_tools():
-    from fd_scraw_harness.server import app
-
-    tools = await app.list_tools()
-    names = {t.name for t in tools}
-    assert len(names) == 12
-    assert {"discover_sources", "generate_manifest", "export_manifest",
-            "test_spider", "harness_status"} <= names

@@ -21,6 +21,20 @@ def _section(title: str) -> None:
     click.echo("=" * 80)
 
 
+def _retired(action: str, manifest_id: int) -> None:
+    """fd-scraw-harness is retired (2026-12-26): the source-discovery domain
+    lives in OpenDataMCP ops tools + FACET work; CLI approval state is gone."""
+    click.echo(
+        f"fd-scraw-harness 已退役，不再提供 CLI {action} 审批状态。\n"
+        f"请改用 OpenDataMCP ops 工具 source_manifest_decide"
+        f"(manifest_id={manifest_id}, decision=\"approve\"|\"reject\")，"
+        "或经 fd-mcp-gateway 的 source-discovery bundle / facet work 建源卡。\n"
+        "见 https://github.com/FindDataTechnology/fd-scraw-harness/blob/main/RETIRED.md",
+        err=True,
+    )
+    sys.exit(2)
+
+
 @click.group()
 @click.version_option(package_name="fd-scraw-harness")
 def main() -> None:
@@ -158,40 +172,15 @@ def list_(status: str | None) -> None:
 @main.command()
 @click.argument("manifest_id", type=int)
 def approve(manifest_id: int) -> None:
-    """Approve a draft manifest."""
-    init_db()
-
-    with get_session() as sess:
-        from .models import Manifest
-
-        m = sess.query(Manifest).filter_by(id=manifest_id).first()
-        if not m:
-            click.echo(f"Manifest {manifest_id} not found", err=True)
-            sys.exit(1)
-        if m.status != "draft":
-            click.echo(f"Manifest {manifest_id} is {m.status}, not draft", err=True)
-            sys.exit(1)
-        m.status = "approved"
-        sess.commit()
-        click.echo(f"Manifest {manifest_id} approved.")
+    """RETIRED — approval moved to OpenDataMCP / FACET work."""
+    _retired("approve", manifest_id)
 
 
 @main.command()
 @click.argument("manifest_id", type=int)
 def reject(manifest_id: int) -> None:
-    """Reject a draft manifest."""
-    init_db()
-
-    with get_session() as sess:
-        from .models import Manifest
-
-        m = sess.query(Manifest).filter_by(id=manifest_id).first()
-        if not m:
-            click.echo(f"Manifest {manifest_id} not found", err=True)
-            sys.exit(1)
-        m.status = "rejected"
-        sess.commit()
-        click.echo(f"Manifest {manifest_id} rejected.")
+    """RETIRED — rejection moved to OpenDataMCP / FACET work."""
+    _retired("reject", manifest_id)
 
 
 @main.command()

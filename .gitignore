@@ -22,3 +22,6 @@ httpcache/
 .DS_Store
 *.log
 output/
+
+# archived harness.db snapshots (migrated to fd_open_data 2026-12-26)
+archive/

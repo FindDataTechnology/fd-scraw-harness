@@ -30,8 +30,5 @@ fd-scraw-harness = "fd_scraw_harness.cli:main"
 [tool.setuptools.dynamic]
 version = { attr = "fd_scraw_harness.__version__" }
 
-[tool.setuptools]
-py-modules = ["fd_scraw_harness.server"]
-
 [tool.setuptools.packages.find]
 include = ["fd_scraw_harness", "fd_scraw_harness.*"]

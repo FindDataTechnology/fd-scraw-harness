@@ -1,5 +1,18 @@
 # fd-scraw-harness
 
+> ## ⛔ 已退役（RETIRED，2026-12-26）
+>
+> 本仓的**源发现管线领域**已并入 **OpenDataMCP**（ops 面 8 个工具 `source_discovery_*` /
+> `source_manifest_*`，scope `data:admin`，状态落 central `fd_open_data` 四表）；
+> 联网搜索/页面分析/manifest 起草由 **Facet work** 的 ACP agent（`fd-source-discovery` 技能，
+> `source-onboarding` run-card）承担；审批用 `source_manifest_decide`。
+> 独立 stdio MCP server（`fd_scraw_harness/server.py`、`tools/`）与 CLI `approve/reject`
+> 审批状态已移除；历史 `data/harness.db` 已迁移并归档。
+> 详见 [RETIRED.md](RETIRED.md) 与 fd-open-data-mcp `docs/source-discovery.md`.
+>
+> 下面内容仅作历史参考，不再维护。
+
+
 > **Part of the [Wire line (寻数·柏讯)](https://www.finddatatech.cloud/products/wire) of [FindData](https://www.finddatatech.cloud)** — Crawl harness — shared scaffolding for source adapters: retries, pacing, evidence capture.
 
 Automated datasource discovery pipeline: web search via LLM, page analysis via ego-browser, manifest generation via LiteLLM, dual-database persistence.
